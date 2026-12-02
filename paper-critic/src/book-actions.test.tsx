@@ -2,10 +2,10 @@ import { cleanup, render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { afterEach, expect, test } from "vitest";
 import BookActions from "./components/book-actions/book-actions";
-import useFavorites from "./useFavorites";
-import useCurrentlyReading from "./useCurrentlyReading";
-import useCompleted from "./useCompleted";
-import useWantToRead from "./useWantToRead";
+import useFavorites from "./hooks/useFavorites";
+import useCurrentlyReading from "./hooks/useCurrentlyReading";
+import useCompleted from "./hooks/useCompleted";
+import useWantToRead from "./hooks/useWantToRead";
 
 function BookActionsForTest() {
   const isbn = "9780142410349";

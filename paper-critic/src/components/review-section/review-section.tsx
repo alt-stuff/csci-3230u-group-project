@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import Review from "../review/review";
 import { ReviewEntry } from "../../concept/review-entry";
-import useReviews from "../../useReviews";
+import useReviews from "../../hooks/useReviews";
 import ReviewForm from "../review-form/review-form";
 
 export default function ReviewSection({ isbn }: { isbn: string }) {

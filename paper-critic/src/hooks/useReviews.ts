@@ -1,6 +1,6 @@
 
 import { useEffect, useState } from "react";
-import type { ReviewEntry } from "./concept/review-entry";
+import type { ReviewEntry } from "../concept/review-entry";
 
 export default function useReviews(isbn: string) {
     const storageKey = "reviews-" + isbn;

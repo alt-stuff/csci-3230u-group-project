@@ -2,10 +2,10 @@ import { useEffect, useState } from 'react'
 import Details from './details.tsx'
 import Discovery from './discovery.tsx'
 import Profile from './profile.tsx'
-import useFavorites from "./useFavorites.ts";
-import useCurrentlyReading from "./useCurrentlyReading.ts";
-import useCompleted from "./useCompleted.ts";
-import useWantToRead from "./useWantToRead.ts";
+import useFavorites from "./hooks/useFavorites.ts";
+import useCurrentlyReading from "./hooks/useCurrentlyReading.ts";
+import useCompleted from "./hooks/useCompleted.ts";
+import useWantToRead from "./hooks/useWantToRead.ts";
 
 
 export default function MainContent() {
