@@ -3,6 +3,7 @@ import Review from "../review/review";
 import { ReviewEntry } from "../../concept/review-entry";
 import useReviews from "../../useReviews";
 import ReviewForm from "../review-form/review-form";
+import styles from "./review-section.module.css";
 
 export default function ReviewSection({ isbn }: { isbn: string }) {
   const [reviewResult, setReviewResult] = useState<{
@@ -56,8 +57,28 @@ export default function ReviewSection({ isbn }: { isbn: string }) {
     return <p role="alert">{reviews.message}</p>;
   }
 
+  const allReviews = [...reviews, ...savedReviews];
+  const averageRating =
+    allReviews.length > 0
+      ? allReviews.reduce((sum, review) => sum + review.rating, 0) / allReviews.length
+      : null;
+
   return (
     <>
+      <p className={styles.summary}>
+        {averageRating === null ? (
+          "No reviews yet. Be the first!"
+        ) : (
+          <>
+            <span className={styles.star} aria-hidden="true">
+              ★
+            </span>{" "}
+            {averageRating.toFixed(1)} from {allReviews.length}{" "}
+            {allReviews.length === 1 ? "review" : "reviews"}
+          </>
+        )}
+      </p>
+
       {reviews.map((review, index) => (
         <Review key={`${review.author}-${index}`} review={review}>
           <p>{review.content}</p>
