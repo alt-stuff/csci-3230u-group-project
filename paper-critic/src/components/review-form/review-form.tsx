@@ -1,7 +1,9 @@
+
 // AI-assisted (FormEvent type, .trim() check) - see AI-USAGE.md #2
 import { useState } from "react";
 import type { FormEvent } from "react";
 import type { ReviewEntry } from "../../concept/review-entry";
+import styles from "./review-form.module.css";
 
 interface ReviewFormProps {
     onAdd: (review: ReviewEntry) => void;
@@ -30,37 +32,50 @@ export default function ReviewForm({ onAdd }: ReviewFormProps) {
     }
 
     return (
-        <form onSubmit={handleSubmit}>
-            <label htmlFor="review-author">Your name</label>
-            <input
-                id="review-author"
-                type="text"
-                value={author}
-                onChange={(event) => setAuthor(event.target.value)}
-            />
+        <form className={styles.form} onSubmit={handleSubmit}>
+            <div className={styles.field}>
+                <label htmlFor="review-author">Your name</label>
+                <input
+                    id="review-author"
+                    type="text"
+                    value={author}
+                    onChange={(event) => setAuthor(event.target.value)}
+                />
+            </div>
 
-            <label htmlFor="review-rating">Rating</label>
-            <select
-                id="review-rating"
-                value={rating}
-                onChange={(event) => setRating(event.target.value)}
-            >
-                <option value="1">1</option>
-                <option value="2">2</option>
-                <option value="3">3</option>
-                <option value="4">4</option>
-                <option value="5">5</option>
-            </select>
+            <fieldset className={styles.stars}>
+                <legend>Rating</legend>
+                {[1, 2, 3, 4, 5].map((value) => (
+                    <label key={value}>
+                        <input
+                            type="radio"
+                            name="rating"
+                            value={value}
+                            checked={rating === String(value)}
+                            onChange={() => setRating(String(value))}
+                            className={styles["star-input"]}
+                        />
+                        <span
+                            aria-hidden="true"
+                            className={value <= Number(rating) ? styles.filled : styles.empty}
+                        >
+                            ★
+                        </span>
+                        <span className={styles["sr-only"]}>{value} stars</span>
+                    </label>
+                ))}
+            </fieldset>
 
-            <label htmlFor="review-content">Your review</label>
-            <textarea
-                id="review-content"
-                value={content}
-                onChange={(event) => setContent(event.target.value)}
-            />
+            <div className={styles.field}>
+                <label htmlFor="review-content">Your review</label>
+                <textarea
+                    id="review-content"
+                    value={content}
+                    onChange={(event) => setContent(event.target.value)}
+                />
+            </div>
 
-            <button type="submit">Post review</button>
+            <button className={styles.button} type="submit">Post review</button>
         </form>
     );
 }
-
