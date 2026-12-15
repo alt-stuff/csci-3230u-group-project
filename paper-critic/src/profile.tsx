@@ -1,7 +1,6 @@
 import styles from "./profile.module.css";
 import { useState, useEffect } from "react";
 import { BookCard, BookGrid } from "./components/book/book";
-import { navigateTo } from "./navigation";
 import { Book } from "./concept/book";
 
 interface ProfileProps {
@@ -101,16 +100,7 @@ function Profile({favorites, currentlyReading, completed, wantToRead}: ProfilePr
 
         <BookGrid>
           {!isLoading && !error && visibleBooks.map((book) => (
-            <a
-              key={book.isbn}
-              href={`/details/${book.isbn}`}
-              onClick={(e) => {
-                e.preventDefault();
-                navigateTo(`/details/${book.isbn}`);
-              }}
-            >
-              <BookCard book={book}/>
-            </a>
+            <BookCard key={book.isbn} book={book}/>
           ))}
         </BookGrid>
       </div>

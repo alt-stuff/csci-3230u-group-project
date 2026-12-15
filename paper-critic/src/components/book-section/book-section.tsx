@@ -1,4 +1,4 @@
-import { navigateTo } from "../../navigation";
+import { Link } from "react-router";
 import type { Book } from "../../concept/book";
 import styles from "./book-section.module.css";
 
@@ -18,13 +18,13 @@ export default function BookSection({
       <div className={styles["book-grid"]}>
         {books.map((book) => (
           <article className={styles["book-card"]} key={book.title}>
-            <a
+            <Link
               className={styles["cover-link"]}
-              onClick={() => navigateTo(`/details/${book.isbn}`)}
+              to={`/details/${book.isbn}`}
               aria-label={book.title}
             >
               <img className={styles["book-cover"]} src={book.cover} alt={`Cover of ${book.title}`} />
-            </a>
+            </Link>
             <div className={styles["book-info"]}>
               <p>{book.author}</p>
             </div>

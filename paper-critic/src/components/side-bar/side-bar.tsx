@@ -1,20 +1,24 @@
-import { navigateTo } from "../../navigation";
+import { Link, NavLink } from "react-router";
 import style from "./side-bar.module.css"
 import logo from "../../assets/paper-critic-logo.jpg"
 
-export default function Sidebar({active = 0}) {
+function navLinkClass({ isActive }: { isActive: boolean }) {
+  return `${style["nav-link"]} ${isActive ? style["is-active"] : ""}`
+}
+
+export default function Sidebar() {
   return (
     <aside className={style.sidebar}>
-        <a className={style.logo} onClick={()=>navigateTo("/")} href="#top">
+        <Link className={style.logo} to="/">
             <img src={logo} width="150" height="auto" alt="Papercritic Home Page" />
           {/* <span>papercritic</span> */}
 
 
-        </a>
+        </Link>
 
         <nav className={style["side-nav"]}>
-          <a className={`${style["nav-link"]} ${active==1? style["is-active"] : ""}`} onClick={()=>navigateTo("/")} href="#top">Discover</a>
-          <a className={`${style["nav-link"]} ${active==3? style["is-active"] : ""}`} onClick={(e)=>{ e.preventDefault(); navigateTo("/profile");}} href="#Profile">Profile</a>
+          <NavLink className={navLinkClass} to="/" end>Discover</NavLink>
+          <NavLink className={navLinkClass} to="/profile">Profile</NavLink>
         </nav>
       </aside>
   );
