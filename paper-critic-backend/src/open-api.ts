@@ -1,5 +1,5 @@
 export async function search(query : string){
-    const url = `https://openlibrary.org/search.json?q=${encodeURIComponent(query)}&fields=key,isbn,title,author_name,cover_i,subject,first_publish_year&limit=10`;
+    const url = `https://openlibrary.org/search.json?q=${encodeURIComponent(query)}&fields=key,isbn,title,author_name,cover_i,subject,first_publish_year,ratings_average,ratings_count&limit=10`; 
     const response = await fetch(url);
 
     if(!response.ok){
@@ -15,7 +15,9 @@ export async function search(query : string){
         cover: book.cover_i ? `https://covers.openlibrary.org/b/id/${book.cover_i}-L.jpg` : null,
         description: "",
         genres: book.subject?.slice(0, 3) ?? [],
-        publicationYear: book.first_publish_year ?? null
+        publicationYear: book.first_publish_year ?? null,
+        rating: book.ratings_average ?? 0,
+        ratingCount: book.ratings_count ?? 0
     }))
 }
 

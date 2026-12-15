@@ -12,8 +12,10 @@ const reviewsByIsbn: Record<string, { rating: number; name: string; content: str
 bookAPI.get('/recommended', async (req, res) => {
     // res.send(data.slice(0, 3))
     try{
-        const books = await search("subject:fantasy");
-        res.json(books.slice(0, 3));
+        const books = await search("ratings_count:[100 TO *]");
+        const topPicks = books.filter((book: any) => book.ratingCount >= 100);
+        topPicks.sort((a: any, b: any) => b.rating - a.rating);
+        res.json(topPicks.slice(0, 3));
     } catch (error){
         console.error(error);
         res.status(500).json({

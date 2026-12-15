@@ -15,6 +15,11 @@ export default function BookSection({
   return (
     <section id={id} className="section" aria-labelledby={`${id}-heading`}>
       <h2 id={`${id}-heading`}>{title}</h2>
+      {id === "top-picks" && (
+        <p className={styles["section-description"]}>
+          Discover highly rated books from the Open Library community.
+        </p>
+      )}
       <div className={styles["book-grid"]}>
         {books.map((book) => (
           <article className={styles["book-card"]} key={book.title}>
@@ -26,7 +31,19 @@ export default function BookSection({
               <img className={styles["book-cover"]} src={book.cover} alt={`Cover of ${book.title}`} />
             </a>
             <div className={styles["book-info"]}>
+              <h3>{book.title}</h3>
               <p>{book.author}</p>
+
+              <p className={styles["book-rating"]}>
+                {book.ratingCount > 0 ? (
+                  <>
+                    <span>★</span> {book.rating.toFixed(1)} / 5
+                    {" "}({book.ratingCount.toLocaleString()} ratings)
+                  </>
+                ) : (
+                  "No ratings yet"
+                )}
+              </p>
             </div>
           </article>
         ))}
