@@ -1,6 +1,3 @@
-
-
-
 .main-content {
   min-height: 100vh;
   margin-left: 200px;
@@ -36,6 +33,33 @@
   background: var(--green-soft);
   box-shadow: 0 5px 16px rgba(35, 40, 34, 0.15);
   object-fit: cover;
+}
+
+.cover-container {
+  flex: 0 0 auto;
+  text-align: center;
+}
+
+.book-rating {
+  margin-top: 14px;
+  font-size: 18px;
+  font-weight: 600;
+}
+
+.book-rating p {
+  margin: 0;
+}
+
+.book-rating span {
+  color: #d49a32;
+  font-size: 22px;
+}
+
+.book-rating .rating-count {
+  margin-top: 4px;
+  font-size: 13px;
+  font-weight: 400;
+  color: var(--muted);
 }
 
 .featured-copy {

@@ -86,7 +86,8 @@ export default function Details(props: DetailProps) {
       <div className={styles["upper-section"]}>
         <section id="book-info" className={styles["book-section"]} aria-labelledby="book-title">
           <article className={styles["featured-book"]}>
-            {bookData.cover ? (
+            <div className={styles["cover-container"]}>
+              {bookData.cover ? (
               <img
                 className={styles["featured-cover"]}
                 src={bookData.cover}
@@ -95,7 +96,21 @@ export default function Details(props: DetailProps) {
             ) : (
               <p>No cover available.</p>
             )}
-
+              <div className={styles["book-rating"]}>
+                {bookData.ratingCount > 0 ? (
+                  <>
+                    <p>
+                      <span>★</span> {bookData.rating.toFixed(1)} / 5
+                    </p>
+                    <p className={styles["rating-count"]}>
+                      {bookData.ratingCount.toLocaleString()} ratings
+                    </p>
+                  </>
+                ) : (
+                  <p>No ratings yet</p>
+                )}
+              </div>
+            </div>
             <div className={styles["featured-copy"]}>
               <h1 id="book-title">{bookData.title}</h1>
               <p className={styles.author}>By {bookData.author || "Unknown author"}</p>
