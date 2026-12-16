@@ -3,6 +3,9 @@ import { useState, useEffect } from "react";
 import { BookCard, BookGrid } from "./components/book/book";
 import { Book } from "./concept/book";
 import ProfileHeader from "./components/profile-header/profile-header";
+import BlurOverlay from "./components/blur-overlay/blur-overlay";
+import SignInLock from "./components/sign-in-lock/sign-in-lock";
+import useCurrentUser from "./hooks/useCurrentUser";
 
 interface ProfileProps {
   favorites: string[];
@@ -12,6 +15,9 @@ interface ProfileProps {
 }
 
 function Profile({favorites, currentlyReading, completed, wantToRead}: ProfileProps) {
+    const User  = useCurrentUser();
+    const isLocked = !User.isLoading && User.user == null;
+    
   const [activeFilter, setActiveFilter] = useState("all");
   const [books, setBooks] = useState<Book[]>([]);
   const [isLoading, setIsLoading] = useState(true);
@@ -80,6 +86,11 @@ function Profile({favorites, currentlyReading, completed, wantToRead}: ProfilePr
 
   return (
   <div className={styles.profile}>
+    {isLocked && (
+        <SignInLock text="Login to view your profile"/>
+    )}
+
+    
     <ProfileHeader />
 
     <section>

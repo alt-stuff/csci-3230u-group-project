@@ -1,0 +1,23 @@
+.blur-overlay {
+  /* Fill the nearest parent with position: relative */
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  display: grid;
+  place-items: center;
+  padding: 20px;
+  border-radius: inherit;
+
+  /* Blurs the content behind this box */
+  background-color: rgba(255, 255, 255, 0.4);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+}
+
+.content {
+  display: grid;
+  justify-items: center;
+  gap: 10px;
+  text-align: center;
+  color: var(--ink);
+}

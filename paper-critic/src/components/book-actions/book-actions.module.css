@@ -10,6 +10,16 @@
   border-bottom: 1px solid var(--line);
 }
 
+.rating-group {
+  display: grid;
+  gap: 4px;
+}
+
+.rating-message {
+  color: var(--muted);
+  font-size: 12px;
+}
+
 .star-rating {
   display: flex;
   flex-direction: row-reverse;

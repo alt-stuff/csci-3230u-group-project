@@ -1,13 +1,13 @@
 import { cleanup, render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
-import { afterEach, expect, test } from "vitest";
+import { afterEach, expect, test, vi } from "vitest";
 import BookActions from "./components/book-actions/book-actions";
 import useFavorites from "./hooks/useFavorites";
 import useCurrentlyReading from "./hooks/useCurrentlyReading";
 import useCompleted from "./hooks/useCompleted";
 import useWantToRead from "./hooks/useWantToRead";
 
-function BookActionsForTest() {
+function BookActionsForTest({ onRate = () => {} }: { onRate?: (rating: number) => void }) {
   const isbn = "9780142410349";
   const { favorites, toggleFavorite } = useFavorites();
   const { currentlyReading, toggleCurrentlyReading } = useCurrentlyReading();
@@ -24,6 +24,7 @@ function BookActionsForTest() {
       onToggleCompleted={() => toggleCompleted(isbn)}
       isWantToRead={wantToRead.includes(isbn)}  
       onToggleWantToRead={() => toggleWantToRead(isbn)}
+      onRate={onRate}
     />
   );
 }
@@ -74,4 +75,14 @@ test("clicking Want to Read saves the book to the shelf", async () => {
   expect(
     screen.getByRole("button", { name: "Saved to Want to Read" })
   ).toBeTruthy();
+});
+
+test("clicking a star reports that rating", async () => {
+  const user = userEvent.setup();
+  const onRate = vi.fn();
+  render(<BookActionsForTest onRate={onRate} />);
+
+  await user.click(screen.getByRole("radio", { name: "4 stars" }));
+
+  expect(onRate).toHaveBeenCalledWith(4);
 });

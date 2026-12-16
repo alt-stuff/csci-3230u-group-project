@@ -7,21 +7,36 @@
     color: var(--sun);
 }
 
-.delete {
+.action {
     background: none;
     border: none;
     padding: 0;
-    margin-top: 8px;
-    color: #5f645b;
-    font-size: 13px;
-    text-decoration: underline;
+    color: var(--green);
+    font: inherit;
+    font-weight: 600;
     cursor: pointer;
 }
 
-.delete:hover {
+.action:hover {
+    text-decoration: underline;
+}
+
+.action:disabled {
+    opacity: 0.6;
+    cursor: default;
+}
+
+.action:focus-visible {
+    outline: 2px solid var(--green);
+    outline-offset: 2px;
+}
+
+.danger {
     color: var(--coral);
 }
 
-.delete:focus-visible {
-    outline: 2px solid var(--green);
+.error {
+    margin: 0;
+    color: var(--coral);
+    font-size: 13px;
 }

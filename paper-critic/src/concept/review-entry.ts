@@ -4,6 +4,8 @@ export class ReviewEntry {
     public rating: number,
     public author: string,
     public content: string,
+    // ISO date from the backend; missing on older data.
+    public updatedAt?: string,
   ) {}
 
   static fromJSON(value: unknown): ReviewEntry {
@@ -23,6 +25,11 @@ export class ReviewEntry {
       throw new TypeError("Review data has invalid or missing properties.");
     }
 
-    return new ReviewEntry(data.rating, data.author, data.content);
+    return new ReviewEntry(
+      data.rating,
+      data.author,
+      data.content,
+      typeof data.updatedAt === "string" ? data.updatedAt : undefined,
+    );
   }
 }

@@ -1,3 +1,4 @@
+import 'dotenv/config';
 import express from 'express';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -17,7 +18,9 @@ if (process.env.DEPLOY !== undefined || process.env.PAPER_CRITIC_DEPLOY !== unde
 app.use(express.json());
 
 import { bookAPI } from "./book-api.js"
+import { reviewAPI } from "./review-api.js"
 app.use('/api', bookAPI)
+app.use('/api', reviewAPI)
 
 if (process.env.DEPLOY !== undefined || process.env.PAPER_CRITIC_DEPLOY !== undefined) {
   const frontendDirectory = path.resolve(
