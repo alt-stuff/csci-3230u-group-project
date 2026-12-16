@@ -1,17 +1,27 @@
 import { StrictMode, useEffect, type ComponentProps } from 'react'
 import { createRoot } from 'react-dom/client'
 import { BrowserRouter, Route, Routes, useLocation, useParams } from 'react-router'
+
+import { Amplify } from 'aws-amplify'
+
+Amplify.configure({
+  Auth: {
+    Cognito: {
+      userPoolId: import.meta.env.VITE_COGNITO_USER_POOL_ID,
+      userPoolClientId: import.meta.env.VITE_COGNITO_CLIENT_ID,
+    },
+  },
+})
+
 import './main.css'
 
 import Details from './details.tsx'
 import Discovery from './discovery.tsx'
-import Profile from './profile.tsx'
+import { MyProfile, PublicProfile } from './profile.tsx'
+import SignIn from './sign-in.tsx'
 import Sidebar from './components/side-bar/side-bar.tsx'
 import TopBar from './components/top-bar/top-bar.tsx'
-import useFavorites from "./hooks/useFavorites.ts";
-import useCurrentlyReading from "./hooks/useCurrentlyReading.ts";
-import useCompleted from "./hooks/useCompleted.ts";
-import useWantToRead from "./hooks/useWantToRead.ts";
+import useShelves from "./hooks/useShelves.ts";
 
 function ScrollToTop() {
   const { pathname } = useLocation()
@@ -35,10 +45,13 @@ function DetailsPage(props: Omit<ComponentProps<typeof Details>, "isbn">) {
 }
 
 export default function MainContent() {
-  const { favorites, toggleFavorite } = useFavorites();
-  const { currentlyReading, toggleCurrentlyReading } = useCurrentlyReading();
-  const { completed, toggleCompleted } = useCompleted();
-  const { wantToRead, toggleWantToRead } = useWantToRead();
+  // Saved to your profile when signed in, or this browser when logged out.
+  const {
+    favorites, toggleFavorite,
+    currentlyReading, toggleCurrentlyReading,
+    completed, toggleCompleted,
+    wantToRead, toggleWantToRead,
+  } = useShelves();
 
   return (
     <Routes>
@@ -49,8 +62,10 @@ export default function MainContent() {
           wantToRead={wantToRead}
         />} />
       <Route path="details/:isbn" element={<DetailsPage favorites={favorites} toggleFavorite={toggleFavorite} currentlyReading={currentlyReading} toggleCurrentlyReading={toggleCurrentlyReading} completed={completed} toggleCompleted={toggleCompleted} wantToRead={wantToRead} toggleWantToRead={toggleWantToRead}/>} />
-      <Route path="profile" element={<Profile favorites={favorites} currentlyReading={currentlyReading} completed={completed} wantToRead={wantToRead}/>} />
+      <Route path="profile" element={<MyProfile favorites={favorites} currentlyReading={currentlyReading} completed={completed} wantToRead={wantToRead}/>} />
+      <Route path="profile/:username" element={<PublicProfile />} />
       <Route path="search/:query" element={<SearchPage myFavorites={favorites} currentlyReading={currentlyReading} completed={completed} wantToRead={wantToRead}/>} />
+      <Route path="login" element={<SignIn />} />
       <Route path="*" element={<p>Page not found</p>} />
     </Routes>
   )

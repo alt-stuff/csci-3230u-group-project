@@ -1,0 +1,15 @@
+# Keep the build context small and secrets out of the image.
+**/node_modules
+**/dist
+**/.DS_Store
+.git
+.claude
+.vscode
+prototype
+*.png
+
+# Backend secrets are passed at run time (env_file), never baked in.
+**/.env
+**/.env.*
+# Frontend Cognito IDs are public (they end up in the JS anyway) and Vite needs them to build.
+!paper-critic/.env.local
