@@ -2,6 +2,7 @@ import styles from "./profile.module.css";
 import { useState, useEffect } from "react";
 import { BookCard, BookGrid } from "./components/book/book";
 import { Book } from "./concept/book";
+import ProfileHeader from "./components/profile-header/profile-header";
 
 interface ProfileProps {
   favorites: string[];
@@ -79,8 +80,7 @@ function Profile({favorites, currentlyReading, completed, wantToRead}: ProfilePr
 
   return (
   <div className={styles.profile}>
-    <h1> Welcome Reader!</h1>
-    <p> Your digital library awaits. </p>
+    <ProfileHeader />
 
     <section>
       <h2>My Books</h2>

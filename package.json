@@ -1,0 +1,7 @@
+{
+  "name": "csci-3230u-group-project",
+  "private": true,
+  "scripts": {
+    "dev": "node dev.mjs"
+  }
+}

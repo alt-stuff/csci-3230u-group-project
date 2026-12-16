@@ -1,11 +1,24 @@
 import { StrictMode, useEffect, type ComponentProps } from 'react'
 import { createRoot } from 'react-dom/client'
 import { BrowserRouter, Route, Routes, useLocation, useParams } from 'react-router'
+
+import { Amplify } from 'aws-amplify'
+
+Amplify.configure({
+  Auth: {
+    Cognito: {
+      userPoolId: import.meta.env.VITE_COGNITO_USER_POOL_ID,
+      userPoolClientId: import.meta.env.VITE_COGNITO_CLIENT_ID,
+    },
+  },
+})
+
 import './main.css'
 
 import Details from './details.tsx'
 import Discovery from './discovery.tsx'
 import Profile from './profile.tsx'
+import SignIn from './sign-in.tsx'
 import Sidebar from './components/side-bar/side-bar.tsx'
 import TopBar from './components/top-bar/top-bar.tsx'
 import useFavorites from "./hooks/useFavorites.ts";
@@ -46,6 +59,7 @@ export default function MainContent() {
       <Route path="details/:isbn" element={<DetailsPage favorites={favorites} toggleFavorite={toggleFavorite} currentlyReading={currentlyReading} toggleCurrentlyReading={toggleCurrentlyReading} completed={completed} toggleCompleted={toggleCompleted} wantToRead={wantToRead} toggleWantToRead={toggleWantToRead}/>} />
       <Route path="profile" element={<Profile favorites={favorites} currentlyReading={currentlyReading} completed={completed} wantToRead={wantToRead}/>} />
       <Route path="search/:query" element={<SearchPage />} />
+      <Route path="login" element={<SignIn />} />
       <Route path="*" element={<p>Page not found</p>} />
     </Routes>
   )
