@@ -1,4 +1,4 @@
-import { Field, FieldRow } from "../text-field/text-field";
+import { Field } from "../text-field/text-field";
 import style from "./sign-in-fields.module.css";
 
 export function UsernameField({ defaultValue }: { defaultValue?: string }) {
