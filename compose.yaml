@@ -1,0 +1,15 @@
+# docker compose up --build    then open http://localhost:8080
+services:
+  paper-critic:
+    build: .
+    ports:
+      - "80:80"
+    # Cognito IDs, table names and region (same file as local dev).
+    env_file: paper-critic-backend/.env
+    environment:
+      PORT: "80"
+    volumes:
+      # AWS credentials for DynamoDB, read-only. Or set AWS_ACCESS_KEY_ID /
+      # AWS_SECRET_ACCESS_KEY in the env file and remove this.
+      - ${HOME}/.aws:/home/node/.aws:ro
+    restart: unless-stopped
