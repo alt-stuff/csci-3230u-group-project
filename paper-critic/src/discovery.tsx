@@ -82,7 +82,7 @@ export default function Discovery({query=""}: {query?: string}) {
           </> ) : (
             <>
             <BookSection id="top-picks" title="Top picks" books={topPicks} />
-            <BookSection id="favorites" title="Our Favourites" books={favorites} />
+            <BookSection id="favorites" title="Popular Reads" books={favorites} />
             
           </>
         )

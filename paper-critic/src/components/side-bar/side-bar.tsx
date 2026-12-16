@@ -1,6 +1,6 @@
 import { Link, NavLink } from "react-router";
 import style from "./side-bar.module.css"
-import logo from "../../assets/paper-critic-logo.jpg"
+import logo from "../../assets/paper-critic-logo.png"
 
 function navLinkClass({ isActive }: { isActive: boolean }) {
   return `${style["nav-link"]} ${isActive ? style["is-active"] : ""}`

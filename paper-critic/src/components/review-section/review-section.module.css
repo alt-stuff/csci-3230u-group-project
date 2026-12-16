@@ -1,0 +1,27 @@
+.summary {
+    font-size: 18px;
+    font-weight: 600;
+}
+
+.star {
+    color: var(--sun);
+}
+
+.delete {
+    background: none;
+    border: none;
+    padding: 0;
+    margin-top: 8px;
+    color: #5f645b;
+    font-size: 13px;
+    text-decoration: underline;
+    cursor: pointer;
+}
+
+.delete:hover {
+    color: var(--coral);
+}
+
+.delete:focus-visible {
+    outline: 2px solid var(--green);
+}

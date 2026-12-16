@@ -47,8 +47,10 @@ bookAPI.get('/search', async (req, res) => {
 bookAPI.get('/handpicked', async (req, res) => {
     // res.send(data.slice(3, 6))
     try{
-        const books = await search("subject:romance");
-        res.json(books.slice(0, 3));
+        const books = await search("ratings_count:[100 TO *]");
+        const popularReads = books.filter((book: any) => book.ratingCount >= 100);
+        popularReads.sort((a: any, b: any) => b.rating - a.rating);
+        res.json(popularReads.slice(0, 3));
     } catch (error){
         console.error(error);
         res.status(500).json({

@@ -88,7 +88,7 @@ function Profile({favorites, currentlyReading, completed, wantToRead}: ProfilePr
       <div className={styles.filters}>
         <button className={activeFilter === "all" ? styles.active : ""} onClick={() => setActiveFilter("all")}> All Books</button>
         <button className={activeFilter === "favorites" ? styles.active : ""} onClick={() => setActiveFilter("favorites")}> Favorites</button>
-        <button className={activeFilter === "new" ? styles.active : ""} onClick={() => setActiveFilter("new")}> New</button>
+        <button className={activeFilter === "new" ? styles.active : ""} onClick={() => setActiveFilter("new")}> Want To Read</button>
         <button className={activeFilter === "currently reading" ? styles.active : ""} onClick={() => setActiveFilter("currently reading")}> Currently Reading</button>
         <button className={activeFilter === "completed" ? styles.active : ""} onClick={() => setActiveFilter("completed")}> Completed</button>
       </div>
