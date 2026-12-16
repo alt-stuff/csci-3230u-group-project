@@ -19,8 +19,10 @@ app.use(express.json());
 
 import { bookAPI } from "./book-api.js"
 import { reviewAPI } from "./review-api.js"
+import { profileAPI } from "./profile-api.js"
 app.use('/api', bookAPI)
 app.use('/api', reviewAPI)
+app.use('/api', profileAPI)
 
 if (process.env.DEPLOY !== undefined || process.env.PAPER_CRITIC_DEPLOY !== undefined) {
   const frontendDirectory = path.resolve(

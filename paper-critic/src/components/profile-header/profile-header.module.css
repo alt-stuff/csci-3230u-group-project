@@ -79,7 +79,8 @@
   font-weight: 600;
 }
 
-.field input {
+.field input,
+.field textarea {
   width: 100%;
   padding: 10px 12px;
   border: 1px solid var(--line);
@@ -90,9 +91,69 @@
   font-weight: 400;
 }
 
-.field input:focus {
+.field input:focus,
+.field textarea:focus {
   border-color: var(--green);
   outline: 2px solid var(--green-soft);
+}
+
+.field textarea {
+  resize: vertical;
+}
+
+.username {
+  margin: -8px 0 0;
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.public-link {
+  color: var(--green);
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.value {
+  margin: 0;
+  color: var(--muted);
+  font-weight: 400;
+}
+
+.error {
+  margin: 0;
+  color: var(--coral);
+  font-size: 14px;
+}
+
+.buttons {
+  display: flex;
+  gap: 10px;
+}
+
+.save,
+.cancel {
+  padding: 10px 18px;
+  border-radius: 6px;
+  font: inherit;
+  cursor: pointer;
+}
+
+.save {
+  border: none;
+  background: var(--green);
+  color: white;
+}
+
+.cancel {
+  border: 1px solid var(--line);
+  background: none;
+  color: var(--ink);
+}
+
+.save:disabled,
+.cancel:disabled {
+  opacity: 0.6;
+  cursor: default;
 }
 
 @media (max-width: 760px) {

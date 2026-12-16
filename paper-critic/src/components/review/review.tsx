@@ -1,4 +1,5 @@
 import type { ReactNode } from "react";
+import { Link } from "react-router";
 import styles from "./review.module.css";
 import type { ReviewEntry } from "../../concept/review-entry";
 
@@ -27,7 +28,9 @@ export default function Review({ review, isMine = false, actions, children }: {
       <div className={styles["review-content"]}>
         <div className={styles["review-heading"]}>
           <div className={styles.byline}>
-            <b>{review.author}</b>
+            <Link className={styles.author} to={`/profile/${encodeURIComponent(review.author)}`}>
+              {review.author}
+            </Link>
             {isMine && <span className={styles.badge}>You</span>}
             {date && <time className={styles.date} dateTime={review.updatedAt}>{date}</time>}
           </div>

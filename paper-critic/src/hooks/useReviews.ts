@@ -1,18 +1,6 @@
 import { useCallback, useEffect, useState } from "react";
-import { fetchAuthSession } from "aws-amplify/auth";
 import { ReviewEntry } from "../concept/review-entry";
-
-async function authHeader(): Promise<Record<string, string>> {
-    const { tokens } = await fetchAuthSession();
-    const token = tokens?.accessToken?.toString();
-    if (!token) throw new Error("You must be logged in.");
-    return { Authorization: `Bearer ${token}` };
-}
-
-async function errorMessage(response: Response, fallback: string) {
-    const data = await response.json().catch(() => null);
-    return typeof data?.error === "string" ? data.error : fallback;
-}
+import { authHeader, errorMessage } from "../concept/auth-header";
 
 // Loads a book's reviews from the backend (DynamoDB), and saves or deletes
 // the signed-in user's own review.

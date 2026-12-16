@@ -33,8 +33,16 @@
   gap: 12px;
 }
 
-.review-heading b {
+.author {
+  color: var(--ink);
   font-size: 13px;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.author:hover {
+  color: var(--green);
+  text-decoration: underline;
 }
 
 .review-rating {
