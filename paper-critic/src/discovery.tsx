@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import BookSection from "./components/book-section/book-section";
 import { Book } from "./concept/book";
-import style from "discovery.module.css"
+import style from "./discovery.module.css"
 
 function parseBooks(value: unknown): Book[] {
   if (!Array.isArray(value)) {
