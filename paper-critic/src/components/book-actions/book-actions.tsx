@@ -10,21 +10,31 @@ interface BookActionsProps {
   onToggleCompleted: () => void;
   isWantToRead: boolean;
   onToggleWantToRead: () => void;
+  // The signed-in user's rating for this book (from their review), if any.
+  myRating?: number | undefined;
+  onRate: (rating: number) => void;
+  // Short status under the stars, e.g. "Saving…" or an error.
+  ratingMessage?: string | undefined;
 }
 
-export default function BookActions({isFavorite, onToggleFavorite, isCurrentlyReading, onToggleCurrentlyReading, isCompleted, onToggleCompleted, isWantToRead, onToggleWantToRead}: BookActionsProps) {
+export default function BookActions({isFavorite, onToggleFavorite, isCurrentlyReading, onToggleCurrentlyReading, isCompleted, onToggleCompleted, isWantToRead, onToggleWantToRead, myRating, onRate, ratingMessage}: BookActionsProps) {
   return (
     <div className={styles["book-actions"]}>
+      <div className={styles["rating-group"]}>
       <fieldset className={styles["star-rating"]}>
         <legend>Rate this book</legend>
         {[5, 4, 3, 2, 1].map((rating) => (
           <Fragment key={rating}>
             <input
               id={`rating-${rating}`}
-              name="rating"
+              name="book-rating"
               type="radio"
               value={rating}
               aria-label={`${rating} stars`}
+              checked={myRating === rating}
+              onChange={() => onRate(rating)}
+              // onChange doesn't fire when re-picking the checked star
+              onClick={() => { if (myRating === rating) onRate(rating); }}
             />
             <label htmlFor={`rating-${rating}`} title={`${rating} stars`}>
               ★
@@ -32,6 +42,10 @@ export default function BookActions({isFavorite, onToggleFavorite, isCurrentlyRe
           </Fragment>
         ))}
       </fieldset>
+      {ratingMessage && (<span className={styles["rating-message"]} role="status">
+        {ratingMessage}
+      </span>)}
+      </div>
       <button
         className={`${styles["favorite-button"]} ${
           isFavorite ? styles["is-favorite"] : ""

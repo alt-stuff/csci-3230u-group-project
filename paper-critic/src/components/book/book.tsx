@@ -1,7 +1,7 @@
 
 
 import type { Book } from "../../concept/book";
-import { navigateTo } from "../../navigation";
+import { Link } from "react-router";
 import style from "./book.module.css"
 
 
@@ -9,13 +9,9 @@ import style from "./book.module.css"
 export function BookCard({ book }: { book: Book }) {
   return (
     <article className={style["book-card"]}>
-        <a className={style["cover-link"]} onClick={(e) =>
-        {
-            e.preventDefault();
-            navigateTo(`/details/${book.isbn}`);
-        }}>
+        <Link className={style["cover-link"]} to={`/details/${book.isbn}`}>
         <img className={style["book-cover"]} src={book.cover} alt={"Cover of " + book.title}/>
-        </a>
+        </Link>
         <div className={style["book-info"]}>
         <div>
           <h3>{book.title}</h3>

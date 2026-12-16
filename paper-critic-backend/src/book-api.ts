@@ -5,10 +5,6 @@ import {search, getDescription} from "./open-api.js"
 
 var bookAPI = express.Router();
 
-import reviewData from './reviewMockData.json' with { type: 'json' };
-
-const reviewsByIsbn: Record<string, { rating: number; name: string; content: string }[]> = reviewData;
-
 bookAPI.get('/recommended', async (req, res) => {
     // res.send(data.slice(0, 3))
     try{
@@ -85,16 +81,6 @@ bookAPI.get('/similar', async (req, res) => {
             error: "Failed to retrieve similar books"
         });
     }
-});
-
-bookAPI.get('/reviews/:isbn', (req, res) => {
-    const reviews = reviewsByIsbn[req.params.isbn] ?? [];
-
-    res.json(reviews.map(({ rating, name, content }) => ({
-        rating,
-        author: name,
-        content,
-    })));
 });
 
 

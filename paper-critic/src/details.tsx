@@ -4,6 +4,8 @@ import BookActions from "./components/book-actions/book-actions";
 import ReviewSection from "./components/review-section/review-section";
 import { useEffect, useState } from "react";
 import { Book } from "./concept/book";
+import useReviews from "./hooks/useReviews";
+import useCurrentUser from "./hooks/useCurrentUser";
 
 // 1. Define the props interface
 interface DetailProps {
@@ -21,6 +23,41 @@ interface DetailProps {
 export default function Details(props: DetailProps) {
   const [bookData, setBookData] = useState<Book | Error | null>(null);
   const [recommendations, setRecommendations] = useState<Book[] | Error | null>([]);
+
+  // Reviews are loaded here so the stars in BookActions and the review
+  // section below share the same data.
+  const reviewState = useReviews(props.isbn);
+  const { user } = useCurrentUser();
+  const myReview =
+    user && Array.isArray(reviewState.reviews)
+      ? reviewState.reviews.find((review) => review.author === user.username)
+      : undefined;
+
+  // A rating picked in BookActions before the user has written a review.
+  const [draft, setDraft] = useState<{ isbn: string; rating: number } | null>(null);
+  const draftRating = draft?.isbn === props.isbn ? draft.rating : undefined;
+  const [ratingMessage, setRatingMessage] = useState<string | undefined>();
+
+  async function handleRate(rating: number) {
+    if (myReview) {
+      // Already reviewed: just change the rating on the saved review.
+      try {
+        await reviewState.saveReview(rating, myReview.content);
+        setRatingMessage("");
+      } catch (error) {
+        setRatingMessage(error instanceof Error ? error.message : "Couldn't save rating");
+      }
+      return;
+    }
+
+    // No review yet: a review needs text, so pre-fill the form and go there.
+    setDraft({ isbn: props.isbn, rating });
+    setRatingMessage(undefined);
+    requestAnimationFrame(() => {
+      document.getElementById("reviews")?.scrollIntoView({ behavior: "smooth", block: "start" });
+      document.getElementById("review-content")?.focus({ preventScroll: true });
+    });
+  }
 
   useEffect(() => {
     const controller = new AbortController();
@@ -115,7 +152,7 @@ export default function Details(props: DetailProps) {
             </div>
           </article>
           <div id="favorites">
-            <BookActions isFavorite={props.favorites.includes(props.isbn)} onToggleFavorite={() => props.toggleFavorite(props.isbn)} isCurrentlyReading={props.currentlyReading.includes(props.isbn)} onToggleCurrentlyReading={() => props.toggleCurrentlyReading(props.isbn)} isCompleted={props.completed.includes(props.isbn)} onToggleCompleted={() => props.toggleCompleted(props.isbn)} isWantToRead={props.wantToRead.includes(props.isbn)} onToggleWantToRead={() => props.toggleWantToRead(props.isbn)}/>
+            <BookActions isFavorite={props.favorites.includes(props.isbn)} onToggleFavorite={() => props.toggleFavorite(props.isbn)} isCurrentlyReading={props.currentlyReading.includes(props.isbn)} onToggleCurrentlyReading={() => props.toggleCurrentlyReading(props.isbn)} isCompleted={props.completed.includes(props.isbn)} onToggleCompleted={() => props.toggleCompleted(props.isbn)} isWantToRead={props.wantToRead.includes(props.isbn)} onToggleWantToRead={() => props.toggleWantToRead(props.isbn)} myRating={myReview?.rating ?? draftRating} onRate={(rating) => void handleRate(rating)} ratingMessage={ratingMessage ?? (!myReview && draftRating ? "Finish your review below to save" : undefined)}/>
           </div>
         </section>
 
@@ -141,7 +178,12 @@ export default function Details(props: DetailProps) {
       <section id="reviews" className={styles["reviews-section"]} aria-labelledby="reviews-heading">
         <h2 id="reviews-heading">Reader reviews</h2>
         <div className={styles.reviews}>
-          <ReviewSection isbn={props.isbn} key={props.isbn} />
+          <ReviewSection
+            key={props.isbn}
+            reviewState={reviewState}
+            draftRating={draftRating}
+            onDraftRatingChange={(rating) => setDraft({ isbn: props.isbn, rating })}
+          />
         </div>
       </section>
     </div>

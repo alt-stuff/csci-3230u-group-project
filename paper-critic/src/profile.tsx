@@ -1,17 +1,72 @@
 import styles from "./profile.module.css";
 import { useState, useEffect } from "react";
 import { BookCard, BookGrid } from "./components/book/book";
-import { navigateTo } from "./navigation";
 import { Book } from "./concept/book";
+import { Navigate, useParams } from "react-router";
+import ProfileHeader from "./components/profile-header/profile-header";
+import SignInLock from "./components/sign-in-lock/sign-in-lock";
+import useCurrentUser from "./hooks/useCurrentUser";
+import useProfile from "./hooks/useProfile";
+import type { ProfileChanges, Shelves, UserProfile } from "./concept/profile";
 
-interface ProfileProps {
-  favorites: string[];
-  currentlyReading: string[];
-  completed: string[];
-  wantToRead: string[];
+interface ProfileProps extends Shelves {
+  // null while loading
+  profile: UserProfile | null;
+  isOwn: boolean;
+  isLocked?: boolean;
+  onSaveProfile?: (changes: ProfileChanges) => Promise<void>;
 }
 
-function Profile({favorites, currentlyReading, completed, wantToRead}: ProfileProps) {
+// Your own profile at /profile. Shelves come from useShelves in main.tsx.
+export function MyProfile(shelves: Shelves) {
+  const { user, isLoading } = useCurrentUser();
+  const { profile, save } = useProfile(user?.username);
+
+  if (profile instanceof Error) {
+    return <p role="alert">{profile.message}</p>;
+  }
+
+  return (
+    <Profile
+      {...shelves}
+      profile={profile}
+      isOwn
+      isLocked={!isLoading && user == null}
+      onSaveProfile={save}
+    />
+  );
+}
+
+// Anyone's profile at /profile/:username.
+export function PublicProfile() {
+  const { username = "" } = useParams();
+  const { user } = useCurrentUser();
+  const { profile } = useProfile(username);
+
+  if (user && user.username === username) {
+    return <Navigate to="/profile" replace />;
+  }
+  if (profile === null) {
+    return <p>Loading profile...</p>;
+  }
+  if (profile instanceof Error) {
+    return <p role="alert">{profile.message}</p>;
+  }
+
+  return (
+    <Profile
+      profile={profile}
+      isOwn={false}
+      favorites={profile.favorites}
+      currentlyReading={profile.currentlyReading}
+      completed={profile.completed}
+      wantToRead={profile.wantToRead}
+    />
+  );
+}
+
+function Profile({favorites, currentlyReading, completed, wantToRead, profile, isOwn, isLocked = false, onSaveProfile}: ProfileProps) {
+
   const [activeFilter, setActiveFilter] = useState("all");
   const [books, setBooks] = useState<Book[]>([]);
   const [isLoading, setIsLoading] = useState(true);
@@ -80,11 +135,14 @@ function Profile({favorites, currentlyReading, completed, wantToRead}: ProfilePr
 
   return (
   <div className={styles.profile}>
-    <h1> Welcome Reader!</h1>
-    <p> Your digital library awaits. </p>
+    {isLocked && (
+        <SignInLock text="Login to view your profile"/>
+    )}
+
+    <ProfileHeader profile={profile} editable={isOwn} onSave={onSaveProfile} />
 
     <section>
-      <h2>My Books</h2>
+      <h2>{isOwn ? "My Books" : `${profile?.displayName || profile?.username || "Their"}'s Books`}</h2>
 
       <div className={styles.filters}>
         <button className={activeFilter === "all" ? styles.active : ""} onClick={() => setActiveFilter("all")}> All Books</button>
@@ -101,16 +159,7 @@ function Profile({favorites, currentlyReading, completed, wantToRead}: ProfilePr
 
         <BookGrid>
           {!isLoading && !error && visibleBooks.map((book) => (
-            <a
-              key={book.isbn}
-              href={`/details/${book.isbn}`}
-              onClick={(e) => {
-                e.preventDefault();
-                navigateTo(`/details/${book.isbn}`);
-              }}
-            >
-              <BookCard book={book}/>
-            </a>
+            <BookCard key={book.isbn} book={book}/>
           ))}
         </BookGrid>
       </div>
