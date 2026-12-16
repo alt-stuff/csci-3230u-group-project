@@ -8,6 +8,8 @@ export class Book {
     public description: string,
     public genres: string[],
     public publicationYear: number,
+    public rating: number = 0,
+    public ratingCount: number = 0,
   ) {}
 
   static fromJSON(value: any): Book {
@@ -38,6 +40,8 @@ export class Book {
       data.description,
       data.genres,
       data.publicationYear,
+      typeof data.rating === "number" ? data.rating : 0,
+      typeof data.ratingCount === "number" ? data.ratingCount : 0,
     );
   }
 }
