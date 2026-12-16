@@ -1,7 +1,7 @@
 import type { ReactNode } from "react";
 import { Link } from "react-router";
 import style from "./auth-card.module.css";
-import logo from "../../assets/paper-critic-logo.jpg";
+import logo from "../../assets/paper-critic-logo.png";
 
 /** Centred card with the logo, a title and subtitle. */
 export default function AuthCard({ title, subtitle, children }: { title: string; subtitle: string; children: ReactNode }) {
