@@ -1,0 +1,22 @@
+.refresh-button {
+  display: block;
+  width: fit-content;
+  margin-top: 30px;
+  margin-left: auto;
+  margin-right: 25px;
+  margin-bottom: 10px;
+  background-color: #c75b3c;
+  color: white;
+  border: none;
+  border-radius: 8px;
+  padding: 10px 20px;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 15px;
+  align-items: center;
+  gap: 10px;
+  cursor: pointer;
+}
+
+.refresh-button:hover {
+  background-color: #a9442b;
+}

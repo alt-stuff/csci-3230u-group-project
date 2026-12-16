@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import BookSection from "./components/book-section/book-section";
 import { Book } from "./concept/book";
+import style from "./discovery.module.css"
 
 function parseBooks(value: unknown): Book[] {
   if (!Array.isArray(value)) {
@@ -10,8 +11,14 @@ function parseBooks(value: unknown): Book[] {
   return value.map((book) => Book.fromJSON(book));
 }
 
-export default function Discovery({query=""}: {query?: string}) {
+interface DiscoveryProps{ query?: string; myFavorites: string[]; currentlyReading: string[]; completed: string[]; wantToRead: string[];}
+
+export default function Discovery({query="", myFavorites, currentlyReading,completed,wantToRead}: DiscoveryProps) {
+  const savedIsbns = [...new Set([...myFavorites, ...currentlyReading, ...completed, ...wantToRead])];
+  const isbnQuery = savedIsbns.join(",");
+
   const [topPicks, setTopPicks] = useState<Book[]>([]);
+  const [shuffleCount, setShuffleCount] = useState(0);
   const [favorites, setFavorites] = useState<Book[]>([]);
   const [isLoading, setIsLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
@@ -41,7 +48,7 @@ export default function Discovery({query=""}: {query?: string}) {
         }
 
         const [recommendedResponse, handpickedResponse] = await Promise.all([
-          fetch("/api/recommended", { signal: controller.signal }),
+          fetch(`/api/personalized?isbns=${encodeURIComponent(isbnQuery)}`, { signal: controller.signal }),
           fetch("/api/handpicked", { signal: controller.signal }),
         ]);
 
@@ -68,7 +75,7 @@ export default function Discovery({query=""}: {query?: string}) {
 
     void loadBooks();
     return () => controller.abort();
-  }, [query]);
+  }, [query, isbnQuery, shuffleCount]);
 
   return (
     <>
@@ -81,9 +88,16 @@ export default function Discovery({query=""}: {query?: string}) {
             {searchResults.length === 0 && (<p>No books found.</p>)}
           </> ) : (
             <>
-            <BookSection id="top-picks" title="Top picks" books={topPicks} />
-            <BookSection id="favorites" title="Popular Reads" books={favorites} />
-            
+             <button 
+              type="button" 
+              className={style["refresh-button"]} 
+              onClick={() => setShuffleCount(count => count+1)} 
+              disabled={isLoading}
+            > 
+              Refresh Picks 
+            </button>
+            <BookSection id="top-picks" title="Top picks For You" books={topPicks} />
+            <BookSection id="favorites" title="Our Favourites" books={favorites} />
           </>
         )
       )}

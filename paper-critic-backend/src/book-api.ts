@@ -18,6 +18,49 @@ bookAPI.get('/recommended', async (req, res) => {
     }
 });
 
+bookAPI.get('/personalized', async (req, res) => {
+    try{
+        const input = req.query.isbns;
+        const isbns = typeof input === "string" ? [...new Set(input.split(",").filter(Boolean))].slice(0,30) : [];
+        const countGenre: Record<string, number> = {};
+        
+        const recommendations =[];
+
+        if (isbns.length === 0){
+            const books = await search("subject:fiction");
+            res.json(books.slice(0,6));
+            return;
+        }
+
+        for (const i of isbns){
+            const books = await search("isbn:" + i);
+            const book = books[0];
+            if (!book) continue;
+
+            for (const genre of book.genres.slice(0,3)){
+                const subject = genre.toLowerCase().trim();
+                countGenre[subject] = (countGenre[subject] || 0) +1;
+            }
+        }
+
+        const freqGenres = Object.keys(countGenre).sort((a,b) => (countGenre[b] ?? 0) - (countGenre[a] ?? 0)).slice(0,3);
+        
+        for (const genre of freqGenres){
+            const books = await search("subject:"+ genre);
+            recommendations.push(...books);
+        }
+
+        const topBooks = Array.from(new Map(recommendations.filter(book => !isbns.includes(book.isbn ?? "")).map(book =>[book.key, book])).values());
+        topBooks.sort(() => Math.random() - 0.5);
+        res.json(topBooks.slice(0,6));
+    } catch (error){
+        console.error(error);
+        res.status(500).json({
+            error: "Failed to load your top picks"
+        });
+    }
+});
+
 bookAPI.get('/search', async (req, res) => {
     const query = req.query.q;
 

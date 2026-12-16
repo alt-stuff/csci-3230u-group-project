@@ -33,10 +33,10 @@ function ScrollToTop() {
   return null
 }
 
-function SearchPage() {
+function SearchPage({myFavorites, currentlyReading, completed, wantToRead}:{myFavorites: string[], currentlyReading: string[], completed: string[], wantToRead: string[]}) {
   // React Router already decodes URL params.
   const { query = "" } = useParams()
-  return <Discovery query={query} />
+  return <Discovery query={query} myFavorites={myFavorites} currentlyReading={currentlyReading} completed={completed} wantToRead={wantToRead} />
 }
 
 function DetailsPage(props: Omit<ComponentProps<typeof Details>, "isbn">) {
@@ -55,11 +55,16 @@ export default function MainContent() {
 
   return (
     <Routes>
-      <Route index element={<Discovery />} />
+      <Route index element={<Discovery 
+          myFavorites={favorites}
+          currentlyReading={currentlyReading}
+          completed={completed}
+          wantToRead={wantToRead}
+        />} />
       <Route path="details/:isbn" element={<DetailsPage favorites={favorites} toggleFavorite={toggleFavorite} currentlyReading={currentlyReading} toggleCurrentlyReading={toggleCurrentlyReading} completed={completed} toggleCompleted={toggleCompleted} wantToRead={wantToRead} toggleWantToRead={toggleWantToRead}/>} />
       <Route path="profile" element={<MyProfile favorites={favorites} currentlyReading={currentlyReading} completed={completed} wantToRead={wantToRead}/>} />
       <Route path="profile/:username" element={<PublicProfile />} />
-      <Route path="search/:query" element={<SearchPage />} />
+      <Route path="search/:query" element={<SearchPage myFavorites={favorites} currentlyReading={currentlyReading} completed={completed} wantToRead={wantToRead}/>} />
       <Route path="login" element={<SignIn />} />
       <Route path="*" element={<p>Page not found</p>} />
     </Routes>
